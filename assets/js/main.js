@@ -17,6 +17,7 @@
   // n8n production webhook of the "Enorvis Website Chat Agent" workflow.
   // Replace with a public URL once n8n is hosted online.
   var CHAT_ENDPOINT = 'http://localhost:5678/webhook/enorvis-chat';
+  var WHATSAPP = 'https://wa.me/923000130536';
 
   /* ---------- Loading bar: finish once every asset has loaded ---------- */
   function initLoader() {
@@ -156,8 +157,10 @@
 
     /* 1. Hero: an endless twisting ribbon with the headline in its centre */
     var rows = 26;
+    var columns = Math.floor(count / rows);   // full columns only, so the two ends meet without a gap
     var ribbon = make(function (i) {
-      var u = Math.floor(i / rows) / Math.ceil(count / rows) * Math.PI * 2;
+      var column = i < columns * rows ? Math.floor(i / rows) : Math.floor(random() * columns);   // spread the few left over
+      var u = column / columns * Math.PI * 2;
       var v = (i % rows) / (rows - 1) - 0.5;
       var twist = u * 1.5;
       var spread = v * 1.7;
@@ -703,6 +706,7 @@
     var $input = $panel.find('input');
     var $suggestions = $panel.find('.chat__suggestions');
     var history = [];   // recent turns, so the agent can follow up
+    var unanswered = [];   // questions to hand over to WhatsApp
     var busy = false;
 
     // A localhost webhook only exists for pages opened on this computer
@@ -719,9 +723,15 @@
       return $message;
     }
 
-    function addFallback() {
-      addMessage('I am offline right now. Send us your question and we will reply by email.', 'bot')
-        .append($('<a>').attr('href', ROOT + 'start-a-project.html').text('Start a project'));
+    // Hands the visitor to a person: WhatsApp opens with their questions already written
+    function addHandoff(question) {
+      unanswered.push(question);
+      var message = 'Hi Enorvis, I have a question from your website:\n' + unanswered.join('\n');
+
+      addMessage('That one is best answered by a person on our team. Your question is ready to send on WhatsApp.', 'bot').append(
+        $('<a class="chat__whatsapp" target="_blank" rel="noopener noreferrer">').attr('href', WHATSAPP + '?text=' + encodeURIComponent(message)).text('Continue on WhatsApp'),
+        $('<a>').attr('href', ROOT + 'start-a-project.html').text('Or use the project form')
+      );
       $log.scrollTop($log[0].scrollHeight);
     }
 
@@ -741,7 +751,7 @@
       $suggestions.prop('hidden', true);
 
       if (CHAT_ANSWERS.hasOwnProperty(question)) { answer(question, CHAT_ANSWERS[question]); return; }
-      if (!online) { addFallback(); return; }
+      if (!online) { addHandoff(question); return; }
 
       busy = true;
       var $typing = addMessage('', 'bot').addClass('chat__msg--typing').html('<span></span><span></span><span></span>');
@@ -765,7 +775,7 @@
         })
         .catch(function () {
           $typing.remove();
-          addFallback();
+          addHandoff(question);
         })
         .then(function () {
           window.clearTimeout(timer);

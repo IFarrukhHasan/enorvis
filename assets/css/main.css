@@ -414,6 +414,9 @@ section[id] { scroll-margin-top: 70px; }
 .chat__log { display: flex; flex: 1; flex-direction: column; gap: 0.6rem; overflow-y: auto; overscroll-behavior: contain; padding: 1rem; font-size: 0.9rem; }
 .chat__msg { max-width: 85%; padding: 0.6rem 0.85rem; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .chat__msg a { display: block; margin-top: 0.4rem; color: var(--accent); }
+/* Continue with a person on WhatsApp */
+.chat__msg .chat__whatsapp { width: fit-content; margin: 0.7rem 0 0.6rem; padding: 0.55rem 1rem; border-radius: 999px; background: var(--accent); color: var(--ink); font-weight: 600; text-decoration: none; }
+.chat__msg .chat__whatsapp:hover { background: var(--lime-soft); }
 .chat__msg--bot { align-self: flex-start; background: var(--surface-2); border-bottom-left-radius: 4px; }
 .chat__msg--user { align-self: flex-end; background: var(--accent); color: var(--bg); border-bottom-right-radius: 4px; }
 .chat__msg--typing span { display: inline-block; width: 6px; height: 6px; margin: 0 2px; border-radius: 50%; background: var(--muted); animation: pulse 1s infinite; }
