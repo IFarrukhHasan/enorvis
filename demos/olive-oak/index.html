@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olive &amp; Oak — Restaurant website concept by Enorvis</title>
+  <meta name="description" content="A concept restaurant website designed by Enorvis, with a menu, table booking and an after-hours agent.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#26301a">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&amp;family=Young+Serif&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="concept-bar">
+    <span>Concept by Enorvis. Not a real restaurant.</span>
+    <a href="../../index.html#work">Back to Enorvis</a>
+  </div>
+
+  <header class="navbar navbar-expand-md site-header">
+    <div class="container">
+      <a class="navbar-brand" href="#top">Olive &amp; Oak</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <nav class="collapse navbar-collapse" id="nav" aria-label="Main">
+        <div class="navbar-nav ms-auto">
+          <a class="nav-link" href="#story">The room</a>
+          <a class="nav-link" href="#menu">Menu</a>
+          <a class="nav-link" href="#plates">Plates</a>
+          <a class="nav-link" href="#book">Book a table</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <h1 class="hero__title" aria-label="Olive and Oak">
+          <span class="hero__line" aria-hidden="true"><span>Olive</span></span>
+          <span class="hero__line hero__line--end" aria-hidden="true"><span>&amp; Oak</span></span>
+        </h1>
+        <img class="hero__plate" src="assets/images/plate.jpg" width="760" height="760" alt="A bowl of grilled chicken, egg, corn and fresh vegetables">
+        <div class="hero__foot">
+          <p>Seasonal plates cooked over oak, served at one long evening.</p>
+          <a class="button" href="#book">Book a table</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- The room -->
+    <section id="story" class="story">
+      <div class="container">
+        <div class="story__photo"><img src="assets/images/dining-room.jpg" width="1200" height="800" loading="lazy" alt="Dining room with dark wood tables and warm brass lighting"></div>
+        <div class="row justify-content-end">
+          <div class="col-lg-7 story__text">
+            <h2 data-reveal>Dark wood, low light and a kitchen you can hear.</h2>
+            <p data-reveal>The grill is lit at four. By six the room smells of oak smoke and warm bread, and the first tables sit down to whatever came in that morning.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Menu: the photo follows the dish you point at -->
+    <section id="menu" class="menu">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-7">
+            <h2 data-reveal>Tonight's menu</h2>
+            <ul class="menu__list">
+              <li data-reveal><a href="#book" data-photo="garden-salad"><strong>Garden salad</strong><span>Leaves, feta, red onion, shaved carrot</span><em>9</em></a></li>
+              <li data-reveal><a href="#book" data-photo="farfalle"><strong>Herb farfalle</strong><span>Green pesto, sweet tomato</span><em>15</em></a></li>
+              <li data-reveal><a href="#book" data-photo="salmon"><strong>Oak-grilled salmon</strong><span>Wilted greens, apple, brown butter</span><em>22</em></a></li>
+              <li data-reveal><a href="#book" data-photo="grilled-beef"><strong>Sliced beef</strong><span>Red onion, chilli, soft lettuce</span><em>24</em></a></li>
+              <li data-reveal><a href="#book" data-photo="panna-cotta"><strong>Strawberry panna cotta</strong><span>Set cream, fresh berries</span><em>8</em></a></li>
+              <li data-reveal><a href="#book" data-photo="brownie"><strong>Warm brownie</strong><span>Vanilla ice cream, caramel</span><em>8</em></a></li>
+            </ul>
+            <p class="menu__note">Sample dishes and prices.</p>
+          </div>
+          <div class="col-lg-5 d-none d-lg-block">
+            <div class="menu__photo"><img src="assets/images/garden-salad.jpg" width="720" height="780" alt="" data-menu-photo></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Plates: moves sideways while you scroll down -->
+    <section id="plates" class="plates">
+      <div class="plates__track">
+        <h2>Come hungry.</h2>
+        <figure><img src="assets/images/salmon.jpg" width="720" height="780" loading="lazy" alt="Grilled salmon on greens beside a glass of red wine"><figcaption>Oak-grilled salmon</figcaption></figure>
+        <figure class="is-low"><img src="assets/images/farfalle.jpg" width="720" height="780" loading="lazy" alt="Farfalle pasta with pesto and tomatoes"><figcaption>Herb farfalle</figcaption></figure>
+        <figure><img src="assets/images/brownie.jpg" width="720" height="780" loading="lazy" alt="Brownie with ice cream and poured caramel"><figcaption>Warm brownie</figcaption></figure>
+        <figure class="is-low"><img src="assets/images/garden-salad.jpg" width="720" height="780" loading="lazy" alt="Salad on a dark plate"><figcaption>Garden salad</figcaption></figure>
+        <figure><img src="assets/images/panna-cotta.jpg" width="720" height="780" loading="lazy" alt="Glass jars of panna cotta with strawberries"><figcaption>Strawberry panna cotta</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- Booking -->
+    <section id="book" class="book">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-6">
+            <h2 data-reveal>Book a table</h2>
+            <form class="book__form" id="bookingForm" data-reveal>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label" for="bookName">Name</label>
+                  <input class="form-control" id="bookName" name="name" autocomplete="off" required>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label" for="bookDate">Date</label>
+                  <input class="form-control" id="bookDate" name="date" type="date" required>
+                </div>
+              </div>
+              <fieldset>
+                <legend>Guests</legend>
+                <div class="chips" data-chips="guests" data-options="1,2,3,4,5,6" data-selected="2"></div>
+              </fieldset>
+              <fieldset>
+                <legend>Time</legend>
+                <div class="chips" data-chips="time" data-options="18:00,18:30,19:00,19:30,20:00,20:30,21:00" data-selected="19:30"></div>
+              </fieldset>
+              <button class="button button--dark" type="submit">Request this table</button>
+              <p class="book__status" role="status"></p>
+            </form>
+          </div>
+          <div class="col-lg-5 offset-lg-1">
+            <div class="night" data-chat>
+              <h3>Closed? Someone still answers.</h3>
+              <p class="night__time">Sample chat, 23:48</p>
+              <p class="bubble">Do you have space for six on Saturday?</p>
+              <p class="bubble bubble--reply">Yes, we have a table for six at 19:00 or 20:30. Which would you like?</p>
+              <p class="bubble">20:30 please. One of us is vegetarian.</p>
+              <p class="bubble bubble--reply">Booked for 20:30, with a note for the kitchen. See you on Saturday.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="site-footer__name">Olive &amp; Oak</p>
+      <div class="site-footer__row">
+        <p>Tuesday to Sunday, 18:00 to 23:00 (sample hours)</p>
+        <p>Website concept by <a href="../../index.html">Enorvis</a>. Photos from Unsplash.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

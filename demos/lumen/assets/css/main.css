@@ -1,0 +1,121 @@
+/* ==========================================================================
+   Lumen — concept by Enorvis
+   Sections: tokens, base, hero, lamp, dimmer, day, details, sign-up,
+             footer, responsive.
+   ========================================================================== */
+
+/* ---------- Tokens ---------- */
+:root {
+  --light: #ffc97d;   /* color of the lamp, changed by the dimmer */
+  --night: #131010;
+  --shell: #241f1e;
+  --edge: #453c39;
+  --text: #f6f1ec;
+  --muted: #bdb2ab;
+  --display: 'Unbounded', system-ui, sans-serif;
+  --sans: 'Manrope', system-ui, sans-serif;
+}
+
+/* ---------- Base ---------- */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+body { overflow-x: clip; background: var(--night); color: var(--text); font-family: var(--sans); font-size: 1.08rem; line-height: 1.6; }
+h1, h2 { font-family: var(--display); font-weight: 600; letter-spacing: -0.04em; text-wrap: balance; }
+h2 { font-size: clamp(1.9rem, 4.3vw, 3.6rem); line-height: 1.14; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+.button { display: inline-block; padding: 0.95rem 1.7rem; border: 1px solid var(--light); border-radius: 999px; background: var(--light); color: var(--night); font-weight: 700; text-decoration: none; transition: box-shadow 0.3s; }
+.button:hover { box-shadow: 0 0 40px -4px var(--light); }
+.button--ghost { padding: 0.55rem 1.2rem; background: transparent; color: var(--light); }
+
+.concept-bar { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1rem; padding: 0.45rem 1rem; background: var(--shell); color: var(--muted); font-size: 0.82rem; }
+.concept-bar a { color: var(--text); }
+
+/* ---------- Hero ---------- */
+.hero { --on: 1; position: relative; overflow: hidden; }
+/* The glow behind the lamp */
+.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(55% 75% at 66% 45%, var(--light), transparent 72%); opacity: calc(var(--on) * 0.2); }
+.hero__inner { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; grid-template-rows: auto 1fr auto; column-gap: 2rem; min-height: clamp(640px, calc(100svh - 36px), 880px); padding-block: 1.4rem 2.2rem; }
+.hero__bar { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; }
+.hero__logo { font: 600 1.3rem/1 var(--display); letter-spacing: -0.04em; }
+.hero__text { align-self: center; }
+.hero h1 { margin: 0; font-size: clamp(2.3rem, 5vw, 4.5rem); line-height: 1.1; }
+.hero__text p { max-width: 38ch; margin: 1.6rem 0 2rem; color: var(--muted); font-size: 1.2rem; }
+
+/* ---------- Lamp ---------- */
+.lamp { align-self: end; justify-self: center; width: 100%; max-height: 640px; overflow: visible; }
+.lamp__stop { stop-color: var(--light); }
+.lamp__pool, .lamp__bulb { fill: var(--light); }
+.lamp__light { opacity: var(--on); }
+.lamp__pool { opacity: 0.4; filter: blur(10px); }
+.lamp__metal { stroke: #8d817b; stroke-width: 12; stroke-linecap: round; }
+.lamp__base { fill: #8d817b; }
+.lamp__shade { fill: #d8cfc9; }
+.lamp__head { transform-origin: 200px 108px; }
+.lamp__bulb { opacity: calc(0.15 + var(--on) * 0.85); }
+
+/* ---------- Dimmer ---------- */
+.dimmer { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.2rem; max-width: 640px; }
+.dimmer label { color: var(--muted); }
+.dimmer input { flex: 1; min-width: 180px; height: 28px; accent-color: var(--light); cursor: pointer; }
+.dimmer output { min-width: 4ch; font: 600 1rem var(--display); }
+
+/* ---------- One day ---------- */
+.day { position: relative; overflow: hidden; }
+.day__scene { padding: 6rem max(1.5rem, 8vw); }
+.day__scene h2 { max-width: 13em; font-size: clamp(2rem, 5.6vw, 5rem); }
+.day__scene p { max-width: 42ch; margin: 0; font-size: 1.2rem; }
+.day__scene .day__time { margin-bottom: 1rem; font: 400 1.2rem var(--display); }
+.day__scene--morning { background: #d6e5fb; color: #14202f; }
+.day__scene--noon { background: #fff0cd; color: #2b2210; }
+.day__scene--night { background: #35170f; color: #ffdcbd; }
+.day__sun { display: none; }
+
+/* Pinned version, switched on by main.js */
+.day.is-pinned { height: 100vh; height: 100svh; background: #d6e5fb; }
+.day.is-pinned .day__scene { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 12vh; background: none; }
+.day.is-pinned .day__sun { position: absolute; top: 0; left: 0; display: block; width: clamp(140px, 22vw, 320px); aspect-ratio: 1; border-radius: 50%; background: #fff; }
+
+/* ---------- Details ---------- */
+.details { padding: 8rem 0; }
+.details h2 { max-width: 12em; }
+.details__list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4rem; margin: 3.5rem 0 0; }
+.details__list > div { padding: 1.8rem 0; border-top: 1px solid var(--edge); }
+.details dt { margin-bottom: 0.4rem; font-size: 1.35rem; }
+.details dd { max-width: 40ch; margin: 0; color: var(--muted); }
+
+/* ---------- Sign-up ---------- */
+.join { padding: 7rem 0 8rem; background: var(--shell); }
+.join .row p { color: var(--muted); }
+.form-label { font-weight: 700; }
+.form-control, .form-control:focus { padding: 0.85rem 1.1rem; border-color: #81736d; border-radius: 12px; background: var(--night); color: var(--text); }
+.form-control:focus { border-color: var(--light); box-shadow: none; }
+.join__form { margin-top: 2rem; }
+.join__form .button { margin-top: 1.1rem; }
+.join__status { min-height: 3.2em; margin: 1rem 0 0; }
+
+.crm { padding: 1.4rem; border: 1px solid var(--edge); border-radius: 18px; background: var(--night); }
+.crm__title { margin: 0 0 1rem; font-size: 0.92rem; }
+.crm__board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; }
+.crm__column { min-height: 290px; padding: 0.9rem; border-radius: 12px; background: var(--shell); }
+.crm__column h3 { margin: 0 0 0.9rem; font-size: 1rem; font-weight: 700; }
+.join .crm__card { margin: 0 0 0.6rem; padding: 0.75rem 0.85rem; border-radius: 10px; background: #3a3230; color: var(--text); font-size: 0.95rem; line-height: 1.35; overflow-wrap: anywhere; }
+.crm__card small { display: block; margin-top: 0.2rem; opacity: 0.8; }
+.join .crm__card--new { background: var(--light); color: var(--night); font-weight: 700; }
+
+/* ---------- Footer ---------- */
+.site-footer { padding: 2rem 0; color: var(--muted); font-size: 0.93rem; }
+.site-footer p { margin: 0; }
+.site-footer a { color: var(--text); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 767.98px) {
+  .hero__inner { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 2rem; min-height: 0; }
+  .hero__text { padding-top: 2rem; }
+  .lamp { max-height: 400px; }
+  .details, .join { padding-block: 4.5rem; }
+  .details__list { grid-template-columns: 1fr; }
+  .crm__board { grid-template-columns: 1fr; }
+  .crm__column { min-height: 0; }
+  .crm__column[data-new] { min-height: 120px; }
+}

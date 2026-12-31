@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lumen — Product landing page concept by Enorvis</title>
+  <meta name="description" content="A concept product landing page designed by Enorvis, where every sign-up goes straight to the CRM.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#131010">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&amp;family=Unbounded:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="concept-bar">
+    <span>Concept by Enorvis. Not a real product.</span>
+    <a href="../../index.html#work">Back to Enorvis</a>
+  </div>
+
+  <main>
+
+    <!-- Hero: the lamp switches on and its light reveals the page -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <header class="hero__bar">
+          <span class="hero__logo">Lumen</span>
+          <a class="button button--ghost" href="#join">Join the list</a>
+        </header>
+
+        <div class="hero__text">
+          <h1>A lamp that knows what time it is.</h1>
+          <p>Bright when you start, soft when you stop. Lumen follows your day so you don't have to touch it.</p>
+          <a class="button" href="#join">Join the list</a>
+        </div>
+
+        <svg class="lamp" viewBox="0 0 520 640" role="img" aria-label="Lumen desk lamp">
+          <defs>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+              <stop class="lamp__stop" offset="0" stop-opacity="0.75"/>
+              <stop class="lamp__stop" offset="1" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g class="lamp__light">
+            <path d="M118 196 L282 196 L430 600 L-30 600 Z" fill="url(#beam)"/>
+            <ellipse class="lamp__pool" cx="200" cy="600" rx="230" ry="24"/>
+          </g>
+          <path class="lamp__metal" d="M392 598 V250 Q392 120 270 108 H200" fill="none"/>
+          <rect class="lamp__base" x="312" y="588" width="160" height="18" rx="9"/>
+          <g class="lamp__head">
+            <path class="lamp__shade" d="M200 88 C150 88 118 130 112 190 H288 C282 130 250 88 200 88 Z"/>
+            <rect class="lamp__bulb" x="112" y="188" width="176" height="12" rx="6"/>
+          </g>
+        </svg>
+
+        <div class="dimmer">
+          <label for="dimmer">Slide through a day</label>
+          <input id="dimmer" type="range" min="0" max="100" value="62">
+          <output for="dimmer">18:00</output>
+        </div>
+      </div>
+    </section>
+
+    <!-- One day: three scenes, pinned while the sun crosses the sky -->
+    <section class="day" aria-label="Lumen through the day">
+      <div class="day__sun" aria-hidden="true"></div>
+      <article class="day__scene day__scene--morning">
+        <p class="day__time">07:00</p>
+        <h2>Cool light to wake up to</h2>
+        <p>Clear and blue-white, close to the sky outside your window.</p>
+      </article>
+      <article class="day__scene day__scene--noon">
+        <p class="day__time">13:00</p>
+        <h2>Neutral light to work in</h2>
+        <p>Even across the desk, so colors look right and screens don't glare.</p>
+      </article>
+      <article class="day__scene day__scene--night">
+        <p class="day__time">22:00</p>
+        <h2>Amber light to wind down</h2>
+        <p>Low and warm, enough for a last page before bed.</p>
+      </article>
+    </section>
+
+    <!-- Details -->
+    <section class="details">
+      <div class="container">
+        <h2 data-reveal>One arm, one head, no buttons.</h2>
+        <dl class="details__list">
+          <div data-reveal><dt>Touch the head</dt><dd>Tap for on or off. Hold to change the brightness yourself.</dd></div>
+          <div data-reveal><dt>Turns where you point it</dt><dd>The arm swings a full circle and stays where you leave it.</dd></div>
+          <div data-reveal><dt>Learns your evenings</dt><dd>Dim it at ten for a few nights and it starts doing it for you.</dd></div>
+          <div data-reveal><dt>Works without an app</dt><dd>Set the time once. The phone app is there if you want it.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Sign-up: the new contact travels into the CRM -->
+    <section id="join" class="join">
+      <div class="container">
+        <div class="row g-5 align-items-center">
+          <div class="col-lg-5">
+            <h2 data-reveal>Be first to switch it on</h2>
+            <p data-reveal>Join the list and watch where your sign-up goes.</p>
+            <form class="join__form" id="joinForm" data-reveal>
+              <label class="form-label" for="joinName">First name</label>
+              <input class="form-control" id="joinName" name="name" maxlength="24" autocomplete="off" required>
+              <button class="button" type="submit">Join the list</button>
+              <p class="join__status" role="status"></p>
+            </form>
+          </div>
+          <div class="col-lg-7">
+            <div class="crm">
+              <p class="crm__title">Sample CRM</p>
+              <div class="crm__board">
+                <div class="crm__column" data-new><h3>New</h3></div>
+                <div class="crm__column"><h3>Welcomed</h3><p class="crm__card">Sample contact A<small>Welcome email sent</small></p></div>
+                <div class="crm__column"><h3>Invited</h3><p class="crm__card">Sample contact B<small>Early access</small></p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Landing page concept by <a href="../../index.html">Enorvis</a></p>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

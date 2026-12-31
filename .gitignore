@@ -1,0 +1,15 @@
+# Only the website itself is tracked. Backups, zips and design files stay on this computer.
+/*
+!/.gitignore
+!/index.html
+!/start-a-project.html
+!/blog.html
+!/robots.txt
+!/sitemap.xml
+!/blog/
+!/demos/
+!/assets/
+/assets/*
+!/assets/css/
+!/assets/js/
+!/assets/images/

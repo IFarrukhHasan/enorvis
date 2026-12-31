@@ -1,593 +1,337 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-bs-theme="dark">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Enorvis — AI Agents &amp; Automation Agency</title>
-  <meta name="description" content="Enorvis builds AI agents and automations — lead generation, AI receptionists and WhatsApp assistants that work around the clock.">
-  <meta name="theme-color" content="#07070C">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enorvis | Websites, AI Agents &amp; Automation for Business</title>
+  <meta name="description" content="Enorvis designs business websites and landing pages, and builds AI agents and automated workflows that reply, book and report around the clock.">
+  <link rel="canonical" href="https://www.enorvis.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
 
-  <meta property="og:title" content="Enorvis — AI Agents &amp; Automation Agency">
-  <meta property="og:description" content="AI agents that answer every call, reply to every message and qualify every lead, 24/7.">
-  <meta property="og:image" content="assets/images/enorvis-logo-dark.png">
-  <meta property="og:url" content="https://enorvis.com">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Enorvis">
+  <meta property="og:title" content="Enorvis | Websites, AI Agents &amp; Automation for Business">
+  <meta property="og:description" content="Enorvis designs business websites and landing pages, and builds AI agents and automated workflows that reply, book and report around the clock.">
+  <meta property="og:url" content="https://www.enorvis.com/">
+  <meta property="og:image" content="https://www.enorvis.com/assets/images/og-home.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@getenorvis">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.enorvis.com/#organization",
+        "name": "Enorvis",
+        "url": "https://www.enorvis.com/",
+        "logo": "https://www.enorvis.com/assets/images/logo.png",
+        "image": "https://www.enorvis.com/assets/images/og-home.jpg",
+        "description": "Enorvis designs business websites and landing pages, and builds AI agents and automated workflows.",
+        "email": "hello@enorvis.com",
+        "telephone": "+923000130536",
+        "sameAs": [
+          "https://x.com/getenorvis",
+          "https://www.linkedin.com/company/enorvis",
+          "https://www.instagram.com/enorvis.ai/"
+        ],
+        "knowsAbout": [
+          "Business websites",
+          "Landing pages",
+          "Website redesign",
+          "AI agents",
+          "Workflow automation",
+          "CRM automation"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://www.enorvis.com/#website",
+        "url": "https://www.enorvis.com/",
+        "name": "Enorvis",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://www.enorvis.com/#organization"
+        }
+      }
+    ]
+  }
+  </script>
 
+  <meta name="theme-color" content="#0b0d0c">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
-  <link rel="apple-touch-icon" href="assets/images/enorvis-icon.svg">
+  <script>document.documentElement.classList.add('js');</script>
 
-  <!-- Fonts -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/dm-sans@5.0.6/index.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif@5.0.13/400-italic.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5.0.20/400.css">
-
-  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/css/main.css" rel="stylesheet">
 </head>
+<body>
 
-<body class="is-loading">
+  <div class="page-loader" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-  <div class="grain" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"></div>
-  <div class="cursor-ring" aria-hidden="true"><span class="cursor-ring__label">Open</span></div>
-
-  <!-- =========================================================
-       OPENING SEQUENCE
-       ========================================================= -->
-  <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader__grid">
-      <div class="tile tile--blue"><span class="tile__n">01</span><span class="tile__w">Leads</span></div>
-      <div class="tile tile--light"><span class="tile__n">02</span><span class="tile__w">Calls</span></div>
-      <div class="tile tile--purple"><span class="tile__n">03</span><span class="tile__w">Chats</span></div>
-      <div class="tile tile--ink"><span class="tile__n">04</span><span class="tile__w">Follow&#8209;ups</span></div>
-      <div class="tile tile--center" id="loaderCenter">
-        <div class="tile__glow"></div>
-        <svg viewBox="0 0 200 200">
-          <defs>
-            <linearGradient id="loaderGrad" x1="20" y1="60" x2="180" y2="150" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#5B8BFF"/><stop offset="1" stop-color="#9B6BFF"/>
-            </linearGradient>
-          </defs>
-          <path id="loaderMark" class="mark-path" stroke="url(#loaderGrad)" d="M 22 104 L 84 104 C 84 82, 68 66, 53 66 C 34 66, 20 84, 20 104 C 20 126, 36 142, 56 142 C 72 142, 84 132, 92 118 L 108 80 C 114 70, 124 66, 136 66 C 160 66, 178 82, 178 108 L 178 140"/>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="site-header__bar">
+      <a class="brand" href="#top" aria-label="Enorvis home">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <path d="M3 18 H15 A6.5 6.5 0 1 0 13 23 M19 25 V17 a5.5 5.5 0 0 1 11 0 V25" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-      </div>
-      <div class="tile tile--grad"><span class="tile__n">05</span><span class="tile__w">CRM</span></div>
-      <div class="tile tile--light"><span class="tile__n">06</span><span class="tile__w">Bookings</span></div>
-      <div class="tile tile--orange"><span class="tile__n">07</span><span class="tile__w">24/7</span></div>
-      <div class="tile tile--blue"><span class="tile__n">08</span><span class="tile__w"><em>Agents</em></span></div>
-    </div>
-    <div class="loader__count" id="loaderCount">000</div>
-    <div class="loader__caption">Enorvis — waking the agents</div>
-  </div>
-
-  <!-- =========================================================
-       HEADER
-       ========================================================= -->
-  <header class="header" id="header">
-    <div class="header__bar">
-      <div class="header__progress" id="scrollProgress"></div>
-
-      <a href="#top" class="brand" data-cursor="Top" aria-label="Enorvis — back to top">
-        <svg class="brand__mark" viewBox="10 56 180 96" aria-hidden="true">
-          <defs>
-            <linearGradient id="headerGrad" x1="20" y1="60" x2="180" y2="150" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#2F6BFF"/><stop offset="1" stop-color="#7B3FF2"/>
-            </linearGradient>
-          </defs>
-          <path class="mark-path" stroke="url(#headerGrad)" d="M 22 104 L 84 104 C 84 82, 68 66, 53 66 C 34 66, 20 84, 20 104 C 20 126, 36 142, 56 142 C 72 142, 84 132, 92 118 L 108 80 C 114 70, 124 66, 136 66 C 160 66, 178 82, 178 108 L 178 140"/>
-        </svg>
-        <img class="brand__word" src="assets/images/enorvis-wordmark.svg" alt="enorvis" width="96" height="22">
+        <span class="brand__name">enorvis</span>
       </a>
 
-      <nav class="nav" id="nav" aria-label="Main">
-        <span class="nav__pill" aria-hidden="true"></span>
-        <a href="#services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-        <a href="#process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-        <a href="#pricing"><span class="roll"><span>Pricing</span><span>Pricing</span></span></a>
-        <a href="#contact"><span class="roll"><span>Contact</span><span>Contact</span></span></a>
-      </nav>
+      <button class="menu-toggle" type="button" aria-controls="mainNav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
 
-      <div class="header__right">
-        <div class="status" title="Your local time">
-          <i class="status__dot"></i>
-          <span>Agents online · <span data-local-time>--:--</span> <span data-local-zone></span></span>
-        </div>
-        <a class="btn btn--orange magnetic" href="https://wa.me/923000130536" target="_blank" rel="noopener" data-cursor="Chat">
-          <span class="roll"><span>Start a project</span><span>Start a project</span></span>
-          <span class="btn__arrow"><i>→</i></span>
-        </a>
-        <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
-      </div>
+      <nav class="menu" id="mainNav" aria-label="Main">
+        <a href="#services" aria-current="page">Services</a>
+        <a href="#work" aria-current="page">Our work</a>
+        <a href="#process" aria-current="page">Process</a>
+        <a href="blog.html">Blog</a>
+        <a href="#faq" aria-current="page">FAQ</a>
+        <a class="menu__cta" href="start-a-project.html">Start a project</a>
+      </nav>
     </div>
   </header>
 
-  <div class="menu" id="menu" aria-hidden="true">
-    <nav class="menu__links">
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#contact">Contact</a>
-      <a href="https://wa.me/923000130536" target="_blank" rel="noopener"><em>WhatsApp us</em></a>
-    </nav>
-    <div class="menu__foot mono">
-      <span>enorvis.com</span>
-      <span>Your time · <span data-local-time>--:--</span></span>
+  <main>
+
+    <!-- Story: one field of particles changes shape as the page scrolls -->
+    <div class="story">
+      <div class="story__sky" aria-hidden="true"><div class="story__stage"><canvas></canvas></div></div>
+
+      <section id="top" class="scene scene--hero">
+        <div class="scene__text">
+          <span class="eyebrow">Websites, AI agents &amp; automation</span>
+          <h1>Your business, running even when <em>you're not.</em></h1>
+          <p>We design websites that bring enquiries in, and build the AI agents that handle what happens next.</p>
+          <a class="cta" href="start-a-project.html"><span>Start a project</span><span class="cta__arrow" aria-hidden="true">&#8594;</span></a>
+        </div>
+      </section>
+
+      <section id="problem" class="scene">
+        <div class="scene__text">
+          <span class="eyebrow">The problem</span>
+          <h2>Busywork <em>scatters</em> your day.</h2>
+          <p>Replies, bookings, copy-paste and reports pull you in every direction while leads are left waiting.</p>
+        </div>
+      </section>
+
+      <section id="websites" class="scene">
+        <div class="scene__text">
+          <span class="eyebrow">Websites</span>
+          <h2>A website that <em>brings the enquiry in.</em></h2>
+          <p>Business websites, landing pages and redesigns that look good on every screen and lead visitors to one clear action.</p>
+        </div>
+      </section>
+
+      <section id="agents" class="scene">
+        <div class="scene__text">
+          <span class="eyebrow">AI agents</span>
+          <h2>An agent that <em>answers in seconds.</em></h2>
+          <p>It replies on WhatsApp, web chat and email in your tone, day or night, and books the call.</p>
+        </div>
+      </section>
+
+      <section id="automation" class="scene">
+        <div class="scene__text">
+          <span class="eyebrow">Automation</span>
+          <h2>Workflows that <em>connect everything.</em></h2>
+          <p>Your CRM, calendar and reports update themselves. Data is entered once and synced everywhere.</p>
+        </div>
+      </section>
+
+      <section id="result" class="scene">
+        <div class="scene__text">
+          <span class="eyebrow">The result</span>
+          <h2>Less busywork. <em>More business.</em></h2>
+          <p>You get your hours back, and nothing waits for you to wake up.</p>
+          <a class="cta" href="start-a-project.html"><span>Start a project</span><span class="cta__arrow" aria-hidden="true">&#8594;</span></a>
+        </div>
+      </section>
+
+      <nav class="dots" aria-label="Story">
+        <a href="#top" aria-label="Welcome"></a>
+        <a href="#problem" aria-label="The problem"></a>
+        <a href="#websites" aria-label="Websites"></a>
+        <a href="#agents" aria-label="AI agents"></a>
+        <a href="#automation" aria-label="Automation"></a>
+        <a href="#result" aria-label="The result"></a>
+      </nav>
     </div>
-  </div>
 
-  <canvas id="heroCanvas" aria-hidden="true"></canvas>
-
-  <main id="top">
-
-    <!-- HERO -->
-    <section class="hero">
-      <div class="wrap hero__inner">
-        <div class="hero__eyebrow mono js-reveal">AI Agents &amp; Automation Agency</div>
-        <h1 class="hero__title" id="heroTitle">
-          <span class="line"><span>Agents that</span></span>
-          <span class="line"><span>work while</span></span>
-          <span class="line"><span>you <em>sleep.</em></span></span>
-        </h1>
-        <div class="hero__foot">
-          <p class="js-reveal">Enorvis designs and runs AI agents that answer every call, reply to every message and qualify every lead, so no customer waits for business hours.</p>
-          <div class="hero__ctas js-reveal">
-            <a class="btn btn--orange magnetic" href="https://wa.me/923000130536" target="_blank" rel="noopener" data-cursor="Chat">
-              <span class="roll"><span>Talk to us on WhatsApp</span><span>Talk to us on WhatsApp</span></span>
-              <span class="btn__arrow"><i>→</i></span>
-            </a>
-            <button class="btn btn--ghost magnetic" type="button" data-open-vis>
-              <span class="roll"><span>Ask Vis, our AI agent</span><span>Ask Vis, our AI agent</span></span>
-            </button>
-          </div>
+    <!-- Services -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <span class="eyebrow">Services</span>
+          <h2>What we offer: <em>websites, AI agents and automation.</em></h2>
         </div>
-        <div class="hero__meta mono js-reveal">
-          <span class="scroll-cue"><i></i>Scroll</span>
-          <span class="hide-sm">US · UK · AU · NZ · EU · Middle East</span>
-          <span>Always on</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- MARQUEE -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee__track" id="marquee">
-        <span>Lead generation</span><span>AI receptionist</span><span>WhatsApp assistant</span><span><em>Appointment booking</em></span>
-        <span>CRM sync</span><span>Follow-ups</span><span>n8n workflows</span><span><em>Always on</em></span>
-      </div>
-    </div>
-
-    <!-- STATEMENT -->
-    <section class="statement">
-      <div class="wrap">
-        <span class="mono label">( The problem )</span>
-        <p class="statement__text" id="statement">Most businesses don't lose customers to competitors. They lose them to a voicemail at <em>9:47&nbsp;pm</em>, an unread WhatsApp and a follow&#8209;up nobody sent.</p>
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="services" id="services">
-      <div class="wrap services__head">
-        <h2 class="section-title">Three agents.<br><em>Zero</em> missed chances.</h2>
-        <p>Each agent plugs into the tools you already use: your calendar, CRM, inbox and WhatsApp. It works every hour of the day.</p>
-      </div>
-
-      <div class="services__pin" id="servicesPin">
-        <div class="services__track" id="servicesTrack">
-
-          <article class="card">
-            <div class="card__info">
-              <div>
-                <span class="card__index">01 / LEAD GENERATION</span>
-                <h3>Find, score and <em>reach</em> the right buyers.</h3>
-                <p>An agent that finds prospects, enriches their data, scores them against your ideal customer and starts the conversation before a competitor does.</p>
-              </div>
-              <div class="tags"><span>Prospecting</span><span>Enrichment</span><span>Scoring</span><span>Outreach</span></div>
-            </div>
-            <div class="card__visual js-demo" data-step="900">
-              <div class="ui ui--lead"><div class="avatar">BS</div><div>Bright Smile Dental<small>Dubai · 14 staff</small></div><span class="score">92 · Hot</span></div>
-              <div class="ui ui--lead"><div class="avatar">HR</div><div>Harbor Realty Group<small>Sydney · 30 agents</small></div><span class="score">87 · Hot</span></div>
-              <div class="ui ui--lead"><div class="avatar">LF</div><div>Lumen Fitness<small>London · 3 studios</small></div><span class="score score--warm">64 · Warm</span></div>
-              <div class="ui ui--lead"><div class="avatar">NC</div><div>Northview Clinics<small>Austin · 6 sites</small></div><span class="score">90 · Hot</span></div>
-              <div class="ui ui--ok">✓ <span>4 leads added to CRM · intro emails queued</span></div>
-            </div>
+        <div class="bento" data-stagger>
+          <article class="tile tile--wide tile--dark">
+            <svg class="tile__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h5M7 16h3M15 13h2v3h-2z"/></svg>
+            <h3>Business websites</h3>
+            <p>A complete site for your company, designed around the action you want visitors to take and ready to connect to your agent.</p>
           </article>
-
-          <article class="card card--warm">
-            <div class="card__info">
-              <div>
-                <span class="card__index">02 / AI RECEPTIONIST</span>
-                <h3>Every call <em>answered</em> on the first ring.</h3>
-                <p>A natural-sounding voice agent that picks up 24/7, answers questions, books appointments into your calendar and passes urgent calls to a person.</p>
-              </div>
-              <div class="tags"><span>Voice AI</span><span>Booking</span><span>Call routing</span><span>Transcripts</span></div>
-            </div>
-            <div class="card__visual js-demo" data-step="1100">
-              <div class="call-top is-static"><span>Incoming call</span><b>● Live</b></div>
-              <div class="wave js-wave"></div>
-              <div class="ui ui--line"><b>CALLER</b>Hi, do you have anything open on Thursday?</div>
-              <div class="ui ui--line"><b>ENORVIS AGENT</b>Yes, 4:30 pm is free. Shall I book it under your name?</div>
-              <div class="ui ui--line"><b>CALLER</b>Perfect, please do.</div>
-              <div class="ui ui--ok">✓ <span>Booked · calendar updated · SMS sent</span></div>
-            </div>
+          <article class="tile">
+            <svg class="tile__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 18-8-5-8 5z"/></svg>
+            <h3>Landing pages</h3>
+            <p>One message and one action, for a launch or campaign.</p>
           </article>
-
-          <article class="card">
-            <div class="card__info">
-              <div>
-                <span class="card__index">03 / WHATSAPP &amp; CHAT ASSISTANT</span>
-                <h3>Replies in <em>seconds</em>, not hours.</h3>
-                <p>A chat assistant for WhatsApp and your website. It knows your services and prices, answers FAQs, captures details and hands warm leads to your team.</p>
-              </div>
-              <div class="tags"><span>WhatsApp</span><span>Web chat</span><span>FAQ</span><span>Lead capture</span></div>
-            </div>
-            <div class="card__visual card__visual--chat js-demo" data-step="1000" data-chat="true">
-              <div class="wa-head is-static"><div class="avatar">en</div><div>Your Business<small>online</small></div></div>
-              <div class="bubble bubble--in">Hi! How much is teeth whitening?</div>
-              <div class="bubble bubble--out">Hi Sara! In-clinic whitening starts at AED 900 and takes about an hour. Want to see this week's openings?<small>✓✓</small></div>
-              <div class="bubble bubble--in">Yes please, Saturday morning?</div>
-              <div class="bubble bubble--out">Saturday 10:00 or 11:30 is free. Which works for you?<small>✓✓</small></div>
-              <div class="bubble bubble--in">10:00 👍</div>
-            </div>
+          <article class="tile">
+            <svg class="tile__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/></svg>
+            <h3>Website redesigns</h3>
+            <p>Your existing site, made clearer and easier to use.</p>
           </article>
-
+          <article class="tile tile--wide tile--lime">
+            <svg class="tile__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5zM9 11h8M9 14h5"/></svg>
+            <h3>AI agents</h3>
+            <p>On-brand answers on WhatsApp, web chat and email, with bookings, reminders and follow-ups handled for you.</p>
+          </article>
+          <article class="tile">
+            <svg class="tile__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="5" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M7.5 12h4l5-6M11.500 12l5 6"/></svg>
+            <h3>CRM &amp; data entry</h3>
+            <p>Records created and updated automatically, with no copy-paste.</p>
+          </article>
+          <article class="tile">
+            <svg class="tile__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></svg>
+            <h3>Reports</h3>
+            <p>Every source pulled into one weekly summary.</p>
+          </article>
+          <article class="tile">
+            <svg class="tile__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>
+            <h3>Social posting</h3>
+            <p>Content drafted, scheduled and published.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- PROCESS -->
-    <section class="process" id="process">
-      <div class="wrap process__grid">
-        <div class="process__intro">
-          <span class="mono label">( How we work )</span>
-          <h2 class="section-title">From first call<br>to <em>live agent</em>.</h2>
-          <p>A clear process from start to finish. You'll know what's being built, why, and what it will change.</p>
+    <!-- Process -->
+    <section id="process" class="section section--tint">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <span class="eyebrow">How it works</span>
+          <h2>Four steps. <em>No technical knowledge needed.</em></h2>
         </div>
+        <ol class="steps" data-stagger>
+          <li><span>01</span><h3>Free call</h3><p>We learn how your business runs, what your website should do and where time is lost.</p></li>
+          <li><span>02</span><h3>Blueprint</h3><p>A clear plan with scope, design direction, tools and a fixed quote.</p></li>
+          <li><span>03</span><h3>Build &amp; launch</h3><p>We design and build, test with your real content and data, then go live.</p></li>
+          <li><span>04</span><h3>Ongoing care</h3><p>Monitoring, fixes and improvements as you grow.</p></li>
+        </ol>
+      </div>
+    </section>
 
-        <div class="steps" id="steps">
-          <div class="steps__rail" aria-hidden="true"><span class="steps__fill" id="railFill"></span></div>
-          <div class="step">
-            <span class="step__node"></span>
-            <span class="mono">Step 01</span>
-            <h4>Discover</h4>
-            <p>We map where leads, calls and messages slip through today, and pick the single automation that will pay for itself first.</p>
+    <!-- Our work -->
+    <section id="work" class="section">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <span class="eyebrow">Concept designs</span>
+          <h2>Our work, <em>ready to click through.</em></h2>
+          <p>Three concept websites that show what we offer. They are sample designs, not client projects.</p>
+        </div>
+        <div class="works" data-stagger>
+          <article class="work-card">
+            <a class="work-card__art" href="demos/olive-oak/index.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/images/demo-olive-oak.jpg" width="800" height="2200" loading="lazy" alt="Preview of the Olive &amp; Oak restaurant website">
+            </a>
+            <h3>Olive &amp; Oak</h3>
+            <p>Restaurant website with table booking and an agent that answers after closing time.</p>
+            <ul class="tags"><li>Concept</li><li>Business website</li></ul>
+            <a class="work-card__link" href="demos/olive-oak/index.html" aria-label="View live demo of Olive &amp; Oak">View live demo <span aria-hidden="true">&#8594;</span></a>
+          </article>
+          <article class="work-card">
+            <a class="work-card__art" href="demos/northline-dental/index.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/images/demo-northline-dental.jpg" width="800" height="2200" loading="lazy" alt="Preview of the Northline Dental dental clinic website">
+            </a>
+            <h3>Northline Dental</h3>
+            <p>Clinic redesign with online appointment requests and automatic reminders.</p>
+            <ul class="tags"><li>Concept</li><li>Redesign</li></ul>
+            <a class="work-card__link" href="demos/northline-dental/index.html" aria-label="View live demo of Northline Dental">View live demo <span aria-hidden="true">&#8594;</span></a>
+          </article>
+          <article class="work-card">
+            <a class="work-card__art" href="demos/lumen/index.html" tabindex="-1" aria-hidden="true">
+              <img src="assets/images/demo-lumen.jpg" width="800" height="2200" loading="lazy" alt="Preview of the Lumen Launch product landing page">
+            </a>
+            <h3>Lumen Launch</h3>
+            <p>Product landing page that sends every sign-up straight to the CRM.</p>
+            <ul class="tags"><li>Concept</li><li>Landing page</li></ul>
+            <a class="work-card__link" href="demos/lumen/index.html" aria-label="View live demo of Lumen Launch">View live demo <span aria-hidden="true">&#8594;</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section--tint faq">
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <div class="section__head" data-reveal>
+              <span class="eyebrow">FAQ</span>
+              <h2>Questions, <em>answered</em></h2>
+            </div>
           </div>
-          <div class="step">
-            <span class="step__node"></span>
-            <span class="mono">Step 02</span>
-            <h4>Design</h4>
-            <p>We write the agent's script, tone, rules and handoffs with you. You approve every answer it's allowed to give.</p>
-          </div>
-          <div class="step">
-            <span class="step__node"></span>
-            <span class="mono">Step 03</span>
-            <h4>Build &amp; connect</h4>
-            <p>We build it in n8n and connect it to your calendar, CRM, WhatsApp and phone line, then test it against real scenarios.</p>
-          </div>
-          <div class="step">
-            <span class="step__node"></span>
-            <span class="mono">Step 04</span>
-            <h4>Launch &amp; improve</h4>
-            <p>Your agent goes live. We watch the conversations, tune the answers and report what it handled while you were away.</p>
+          <div class="col-lg-8" data-stagger>
+            <details><summary>Do I need to be technical?</summary><p>Not at all. We handle the build and hand over a system that simply works.</p></details>
+            <details><summary>Do you design websites as well as automation?</summary><p>Yes. We design business websites and landing pages, redesign existing sites, and can connect them to your AI agent and workflows.</p></details>
+            <details><summary>What does it cost?</summary><p>It depends on the project, so we give a fixed quote after a free call. Send a short brief to begin.</p></details>
+            <details><summary>Which tools do you work with?</summary><p>Most of them. Our automations run on n8n, which connects to hundreds of apps and APIs.</p></details>
+            <details><summary>Is my data safe?</summary><p>Your data stays in your accounts. We follow least-access practices on every project.</p></details>
+            <details><summary>What if something breaks?</summary><p>We monitor your workflows and fix issues fast, often before you notice.</p></details>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ALWAYS ON -->
-    <section class="always">
-      <div class="wrap always__grid">
-        <div class="stat"><b data-count="24">0</b><span>hours a day your business answers, including nights and weekends.</span></div>
-        <div class="stat"><b data-count="7">0</b><span>days a week. No sick days, no holidays, no "we'll get back to you Monday."</span></div>
-        <div class="stat"><b data-count="365">0</b><span>days a year, in every time zone your customers live in.</span></div>
-      </div>
-    </section>
-
-    <!-- PRICING -->
-    <section class="pricing" id="pricing">
-      <div class="wrap">
-        <span class="mono label">( Investment )</span>
-        <h2 class="section-title">One-time builds.<br><em>Long-term</em> returns.</h2>
-
-        <div class="plans">
-          <div class="plan">
-            <span class="mono">Starter</span>
-            <div class="plan__price">$1k–2k <small>/ project</small></div>
-            <p>One focused agent that fixes your biggest leak.</p>
-            <ul>
-              <li>One agent: chat, WhatsApp or lead capture</li>
-              <li>Connected to one core tool</li>
-              <li>Custom script &amp; FAQ training</li>
-              <li>Launch support</li>
-            </ul>
-            <a class="btn btn--ghost magnetic" href="https://wa.me/923000130536" target="_blank" rel="noopener" data-cursor="Chat">
-              <span class="roll"><span>Get started</span><span>Get started</span></span>
-              <span class="btn__arrow"><i>→</i></span>
-            </a>
-          </div>
-          <div class="plan plan--featured">
-            <span class="mono"><b>●</b> Growth · most popular</span>
-            <div class="plan__price">$2k–5k <small>/ project</small></div>
-            <p>A connected system across calls, chat and follow-ups.</p>
-            <ul>
-              <li>AI receptionist or multi-channel assistant</li>
-              <li>Calendar, CRM &amp; WhatsApp integrations</li>
-              <li>Automated follow-up sequences</li>
-              <li>Post-launch tuning</li>
-            </ul>
-            <a class="btn btn--orange magnetic" href="https://wa.me/923000130536" target="_blank" rel="noopener" data-cursor="Chat">
-              <span class="roll"><span>Book a call</span><span>Book a call</span></span>
-              <span class="btn__arrow"><i>→</i></span>
-            </a>
-          </div>
-          <div class="plan">
-            <span class="mono">Scale</span>
-            <div class="plan__price">$5k–8k <small>/ project</small></div>
-            <p>A full AI workforce for lead gen, voice and chat.</p>
-            <ul>
-              <li>Lead generation + receptionist + chat</li>
-              <li>Custom workflows across your stack</li>
-              <li>Reporting dashboard</li>
-              <li>Priority support &amp; iteration</li>
-            </ul>
-            <a class="btn btn--ghost magnetic" href="https://wa.me/923000130536" target="_blank" rel="noopener" data-cursor="Chat">
-              <span class="roll"><span>Let's talk</span><span>Let's talk</span></span>
-              <span class="btn__arrow"><i>→</i></span>
-            </a>
-          </div>
-        </div>
-
-        <div class="terms mono">
-          <span>Under $2k: 50% upfront · 50% on delivery</span>
-          <span>Over $2k: 40 / 30 / 30 milestones</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACT FORM -->
-    <section class="contact" id="contact">
-      <div class="wrap contact__grid">
-        <div class="contact__info">
-          <span class="mono label">( Contact )</span>
-          <h2 class="section-title">Tell us where leads <em>slip through.</em></h2>
-          <p class="contact__lead">We'll reply within one business day with ideas, not a sales pitch.</p>
-
-          <div class="contact__links">
-            <a class="contact__link" href="mailto:hello@enorvis.com">
-              <span class="contact__icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>
-              </span>
-              <span><small>Email</small><strong>hello@enorvis.com</strong></span>
-            </a>
-            <a class="contact__link" href="https://wa.me/923000130536" target="_blank" rel="noopener">
-              <span class="contact__icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.4z"/></svg>
-              </span>
-              <span><small>WhatsApp</small><strong>+92 300 0130536</strong></span>
-            </a>
-          </div>
-        </div>
-
-        <form class="form" id="contactForm" novalidate>
-          <div class="form__fields">
-            <div class="field">
-              <label for="cfName">Name</label>
-              <input id="cfName" name="name" autocomplete="name" required aria-describedby="cfNameError">
-              <span class="field__error" id="cfNameError">Please enter your name.</span>
-            </div>
-            <div class="field">
-              <label for="cfEmail">Work email</label>
-              <input id="cfEmail" name="email" type="email" autocomplete="email" required aria-describedby="cfEmailError">
-              <span class="field__error" id="cfEmailError">Please enter a valid email.</span>
-            </div>
-            <div class="field">
-              <label for="cfCompany">Company <small>(optional)</small></label>
-              <input id="cfCompany" name="company" autocomplete="organization">
-            </div>
-            <div class="field">
-              <label for="cfBudget">Budget</label>
-              <select id="cfBudget" name="budget" required aria-describedby="cfBudgetError">
-                <option value="">Select a range</option>
-                <option>$1k–2k</option>
-                <option>$2k–5k</option>
-                <option>$5k–8k</option>
-                <option>Not sure yet</option>
-              </select>
-              <span class="field__error" id="cfBudgetError">Please choose a budget range.</span>
-            </div>
-            <fieldset class="field field--full">
-              <legend>What do you need?</legend>
-              <div class="pills">
-                <label><input type="checkbox" name="services" value="Lead generation"><span>Lead generation</span></label>
-                <label><input type="checkbox" name="services" value="AI receptionist"><span>AI receptionist</span></label>
-                <label><input type="checkbox" name="services" value="Chatbot"><span>Chatbot</span></label>
-                <label><input type="checkbox" name="services" value="WhatsApp assistant"><span>WhatsApp assistant</span></label>
-              </div>
-            </fieldset>
-            <div class="field field--full">
-              <label for="cfMessage">Tell us about your business</label>
-              <textarea id="cfMessage" name="message" required aria-describedby="cfMessageError" placeholder="What do you sell, and where do enquiries come from?"></textarea>
-              <span class="field__error" id="cfMessageError">A short description helps us prepare.</span>
-            </div>
-
-            <button class="btn btn--orange btn--lg field--full" type="submit">
-              <span class="roll"><span>Send message</span><span>Send message</span></span>
-              <span class="btn__arrow"><i>→</i></span>
-            </button>
-            <p class="form__note field--full" id="contactNote" role="status">Opens WhatsApp with your message ready to send. Prefer email? Write to hello@enorvis.com.</p>
-          </div>
-
-          <div class="form__done" id="contactDone" tabindex="-1">
-            <span class="form__tick">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-            </span>
-            <h3 id="contactDoneTitle"></h3>
-            <p id="contactDoneText"></p>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="cta">
-      <div class="wrap">
-        <h2 class="cta__title" id="ctaTitle">
-          <span class="line"><span>Put your first</span></span>
-          <span class="line"><span>agent to <em>work.</em></span></span>
-        </h2>
-        <p>Tell us where customers slip away today. We'll show you the agent that catches them.</p>
-        <div class="cta__buttons">
-          <a class="btn btn--orange btn--lg magnetic" href="https://wa.me/923000130536" target="_blank" rel="noopener" data-cursor="Chat">
-            <span class="roll"><span>Message us on WhatsApp</span><span>Message us on WhatsApp</span></span>
-            <span class="btn__arrow"><i>→</i></span>
-          </a>
-          <button class="btn btn--ghost btn--lg magnetic" type="button" data-open-vis>
-            <span class="roll"><span>Chat with Vis</span><span>Chat with Vis</span></span>
-          </button>
-        </div>
+    <!-- Call to action -->
+    <section id="contact" class="final">
+      <div class="container" data-reveal>
+        <h2>Ready to hand over <em>the busywork?</em></h2>
+        <p>Send a short brief. We'll have a free 30-minute call, then give you a clear plan and a fixed quote.</p>
+        <a class="cta" href="start-a-project.html" data-magnetic><span>Start a project</span><span class="cta__arrow" aria-hidden="true">&#8594;</span></a>
       </div>
     </section>
   </main>
 
-  <!-- =========================================================
-       FOOTER
-       ========================================================= -->
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer__top">
-        <div class="footer__copy">
-          <span class="mono label">( Right now )</span>
-          <h3>While you read this,<br>our agents are <em>working.</em></h3>
-          <p>It's <span data-local-time>--:--</span> where you are. Somewhere, a customer is messaging a business. With Enorvis, someone always answers.</p>
-        </div>
-
-        <div class="clock" id="clock">
-          <div class="clock__halo"></div>
-          <div class="clock__sweep" id="clockSweep"></div>
-          <svg class="clock__face" id="clockFace" viewBox="-300 -300 600 600" aria-hidden="true"></svg>
-          <div class="clock__readout">
-            <div>
-              <div class="clock__digital" id="clockDigital">00:00<span>:00</span></div>
-              <div class="mono clock__zone" id="clockZone">Your time</div>
-            </div>
-          </div>
-        </div>
-
-        <ul class="cities" id="cities" aria-label="World time"></ul>
+  <footer class="site-footer">
+    <div class="footer-block">
+      <svg class="footer-block__line" viewBox="0 0 1344 640" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M1344 40 C1120 -40 760 60 900 190 C1010 290 1290 210 1240 310 C1180 420 330 180 300 400 C285 520 480 560 330 600 C220 625 90 560 0 540"/>
+      </svg>
+      <p class="footer-block__intro">Websites, AI agents and automation for businesses that would rather get on with the work.</p>
+      <p class="footer-block__motto"><span>Running</span> <span>even when</span> <span>you're not.</span></p>
+      <nav class="footer-block__nav" aria-label="Footer">
+        <a href="#services">Services</a>
+        <a href="#work">Our work</a>
+        <a href="blog.html">Blog</a>
+        <a href="#faq">FAQ</a>
+        <a href="start-a-project.html">Start a project</a>
+      </nav>
+      <div class="footer-block__social">
+        <a class="social social--solid" href="https://wa.me/923000130536?text=Hi%20Enorvis%2C%20I'd%20like%20to%20talk%20about%20a%20project." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg>WhatsApp</a>
+        <a class="social social--solid" href="https://x.com/getenorvis" target="_blank" rel="noopener noreferrer" aria-label="Enorvis on X"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"/></svg>@getenorvis</a>
+        <a class="social" href="https://www.linkedin.com/company/enorvis" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg>LinkedIn</a>
+        <a class="social" href="https://www.instagram.com/enorvis.ai/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg>Instagram</a>
+        <a class="footer-block__mail" href="mailto:hello@enorvis.com">hello@enorvis.com</a>
       </div>
-
-      <div class="footer__mid">
-        <div class="footer__links">
-          <div>
-            <span class="mono">Explore</span>
-            <a href="#services"><span class="roll"><span>Services</span><span>Services</span></span></a>
-            <a href="#process"><span class="roll"><span>Process</span><span>Process</span></span></a>
-            <a href="#pricing"><span class="roll"><span>Pricing</span><span>Pricing</span></span></a>
-          </div>
-          <div>
-            <span class="mono">Agents</span>
-            <a href="#services"><span class="roll"><span>Lead generation</span><span>Lead generation</span></span></a>
-            <a href="#services"><span class="roll"><span>AI receptionist</span><span>AI receptionist</span></span></a>
-            <a href="#services"><span class="roll"><span>WhatsApp assistant</span><span>WhatsApp assistant</span></span></a>
-          </div>
-          <div>
-            <span class="mono">Contact</span>
-            <a href="https://wa.me/923000130536" target="_blank" rel="noopener"><span class="roll"><span>WhatsApp</span><span>WhatsApp</span></span></a>
-            <button type="button" data-open-vis><span class="roll"><span>Chat with Vis</span><span>Chat with Vis</span></span></button>
-            <a href="mailto:hello@enorvis.com"><span class="roll"><span>hello@enorvis.com</span><span>hello@enorvis.com</span></span></a>
-            <a href="https://enorvis.com"><span class="roll"><span>enorvis.com</span><span>enorvis.com</span></span></a>
-            <div class="socials" aria-label="Enorvis on social media">
-              <a class="socials__link" href="https://www.instagram.com/enorvis.ai/" target="_blank" rel="noopener" aria-label="Enorvis on Instagram" data-cursor="Instagram">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3a4.7 4.7 0 1 0 0 9.4 4.7 4.7 0 0 0 0-9.4Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.1 8.2c-.07-1.5-.4-2.8-1.5-3.9-1.1-1.1-2.4-1.43-3.9-1.5-1.54-.09-6.16-.09-7.7 0-1.5.07-2.8.4-3.9 1.5C3 5.4 2.67 6.7 2.6 8.2c-.09 1.54-.09 6.16 0 7.7.07 1.5.4 2.8 1.5 3.9 1.1 1.1 2.4 1.43 3.9 1.5 1.54.09 6.16.09 7.7 0 1.5-.07 2.8-.4 3.9-1.5 1.1-1.1 1.43-2.4 1.5-3.9.09-1.54.09-6.16 0-7.7Zm-2 9.35a3.1 3.1 0 0 1-1.75 1.75c-1.2.48-4.07.37-5.4.37s-4.2.1-5.4-.37a3.1 3.1 0 0 1-1.75-1.75c-.48-1.2-.37-4.07-.37-5.4s-.1-4.2.37-5.4A3.1 3.1 0 0 1 6.55 5c1.2-.48 4.07-.37 5.4-.37s4.2-.1 5.4.37a3.1 3.1 0 0 1 1.75 1.75c.48 1.2.37 4.07.37 5.4s.11 4.2-.37 5.4Z"/></svg>
-              </a>
-              <a class="socials__link" href="#" target="_blank" rel="noopener" aria-label="Enorvis on Facebook" data-cursor="Facebook">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.87.25-1.46 1.5-1.46h1.6V4.36A21 21 0 0 0 14.27 4c-2.3 0-3.87 1.4-3.87 3.98v2.42H7.8v3h2.6V21h3.1Z"/></svg>
-              </a>
-              <a class="socials__link" href="#" target="_blank" rel="noopener" aria-label="Enorvis on X" data-cursor="X">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.36 5.77L17.75 3Zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43Z"/></svg>
-              </a>
-            </div>
-          </div>
-        </div>
-        <a class="btn btn--orange magnetic" href="https://wa.me/923000130536" target="_blank" rel="noopener" data-cursor="Chat">
-          <span class="roll"><span>Start a project</span><span>Start a project</span></span>
-          <span class="btn__arrow"><i>→</i></span>
-        </a>
-      </div>
-
-      <div class="footer__word" id="footerWord" aria-hidden="true">
-        <svg viewBox="305 112 395 92">
-          <defs>
-            <path id="wordPath" d="M339 201.4Q330.4 201.4 323.8 197.5Q317.3 193.7 313.5 186.7Q309.8 179.7 309.8 170.5Q309.8 161.1 313.5 154.1Q317.2 147 323.8 143.1Q330.4 139.2 339.2 139.2Q347.9 139.2 354.2 143Q360.4 146.9 363.8 153.3Q367.2 159.8 367.2 167.5Q367.2 168.7 367.2 170.1Q367.2 171.4 367 173.1H318.4V164.7H355.4Q355.1 157.3 350.5 153.1Q345.9 149 339 149Q334.3 149 330.2 151.1Q326.2 153.3 323.8 157.5Q321.3 161.7 321.3 168V171.4Q321.3 177.9 323.8 182.5Q326.2 187 330.2 189.3Q334.2 191.6 338.9 191.6Q344.6 191.6 348.3 189.1Q352 186.6 353.7 182.4H365.5Q364 187.8 360.3 192.1Q356.7 196.4 351.3 198.9Q345.9 201.4 339 201.4ZM379.4 200V140.6H389.9L390.7 150.7Q393.5 145.4 398.6 142.3Q403.8 139.2 410.7 139.2Q417.7 139.2 422.8 142Q427.9 144.8 430.6 150.5Q433.4 156.2 433.4 164.8V200H421.7V166Q421.7 157.7 418 153.5Q414.4 149.2 407.5 149.2Q402.8 149.2 399.1 151.4Q395.4 153.7 393.3 157.9Q391.2 162.1 391.2 168.3V200ZM474.7 201.4Q466.4 201.4 459.7 197.5Q453 193.7 449.2 186.6Q445.3 179.6 445.3 170.3Q445.3 160.9 449.2 153.9Q453.1 146.9 459.8 143Q466.5 139.2 474.9 139.2Q483.4 139.2 490.1 143Q496.7 146.9 500.6 153.9Q504.4 160.9 504.4 170.3Q504.4 179.6 500.5 186.7Q496.6 193.7 489.9 197.5Q483.2 201.4 474.7 201.4ZM474.8 191.3Q479.5 191.3 483.5 188.9Q487.5 186.6 489.9 181.9Q492.3 177.2 492.3 170.3Q492.3 163.3 490 158.6Q487.6 154 483.6 151.7Q479.7 149.3 474.9 149.3Q470.3 149.3 466.3 151.7Q462.3 154 459.8 158.6Q457.4 163.3 457.4 170.3Q457.4 177.2 459.8 181.9Q462.2 186.6 466.2 188.9Q470.1 191.3 474.8 191.3ZM517.3 200V140.6H527.9L528.9 151.8Q530.9 147.8 534.1 145Q537.2 142.2 541.6 140.7Q546 139.2 551.4 139.2V151.6H547.2Q543.5 151.6 540.2 152.5Q536.9 153.4 534.4 155.5Q531.9 157.6 530.5 161.3Q529.1 164.9 529.1 170.3V200ZM578.1 200 555.8 140.6H568.2L585.1 188.7L602.1 140.6H614.3L592 200ZM624.8 200V140.6H636.6V200ZM630.7 129.3Q627.3 129.3 625.1 127.2Q622.9 125 622.9 121.8Q622.9 118.5 625.1 116.5Q627.3 114.4 630.7 114.4Q634 114.4 636.2 116.5Q638.5 118.5 638.5 121.8Q638.5 125 636.2 127.2Q634 129.3 630.7 129.3ZM675.5 201.4Q667.9 201.4 662.2 198.9Q656.5 196.4 653.2 191.9Q650 187.4 649.3 181.5H661.2Q661.8 184.3 663.6 186.7Q665.3 189 668.3 190.4Q671.3 191.8 675.5 191.8Q679.3 191.8 681.8 190.7Q684.3 189.6 685.6 187.7Q686.8 185.8 686.8 183.5Q686.8 180.2 685.2 178.5Q683.5 176.8 680.4 175.8Q677.3 174.8 672.9 173.9Q668.9 173.2 665 171.9Q661.2 170.7 658.1 168.8Q655.1 166.9 653.3 164Q651.6 161.1 651.6 156.9Q651.6 151.8 654.3 147.8Q657 143.8 662 141.5Q667 139.2 673.9 139.2Q683.8 139.2 689.8 143.8Q695.9 148.5 696.9 157.1H685.5Q684.9 153.2 681.9 151Q678.9 148.8 673.8 148.8Q668.6 148.8 666 150.8Q663.3 152.8 663.3 156.1Q663.3 158.2 664.8 159.9Q666.3 161.5 669.4 162.7Q672.4 163.8 676.8 164.7Q683 165.9 687.9 167.6Q692.9 169.4 695.8 172.8Q698.8 176.3 698.8 182.7Q698.9 188.2 696 192.5Q693.1 196.7 687.9 199.1Q682.6 201.4 675.5 201.4Z"/>
-            <radialGradient id="wordSpot" gradientUnits="userSpaceOnUse" cx="500" cy="160" r="90">
-              <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-            </radialGradient>
-            <mask id="wordMask"><rect x="300" y="100" width="410" height="120" fill="url(#wordSpot)"/></mask>
-            <linearGradient id="wordGrad" x1="305" x2="700" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stop-color="#2F6BFF"/><stop offset=".75" stop-color="#7B3FF2"/><stop offset="1" stop-color="#FF7A3D"/>
-            </linearGradient>
-          </defs>
-          <use class="footer__word-base" href="#wordPath"/>
-          <use href="#wordPath" fill="url(#wordGrad)" mask="url(#wordMask)"/>
-        </svg>
-      </div>
-
-      <div class="footer__legal mono">
-        <span>© <span id="year">2026</span> Enorvis</span>
-        <span class="hide-sm">AI Agents &amp; Automation Agency</span>
-        <a href="#top">Back to top ↑</a>
-      </div>
+    </div>
+    <div class="site-footer__base">
+      <p>© 2026 Enorvis. Websites, AI agents and automation.</p>
+      <a class="to-top" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4M5 11l7-7 7 7"/></svg>Back to top</a>
     </div>
   </footer>
 
-  <!-- =========================================================
-       VIS — AI CHAT AGENT
-       ========================================================= -->
-  <div class="vis" id="vis">
-    <div class="vis__teaser" id="visTeaser" role="status">
-      <button class="vis__teaser-close" type="button" aria-label="Dismiss">×</button>
-      <p>Hi, I'm <b>Vis</b>. Want to see what an AI agent could do for your business?</p>
-    </div>
-
-    <button class="vis__launcher" id="visLauncher" type="button" aria-controls="visPanel" aria-expanded="false" data-cursor="Ask">
-      <span class="vis__orb"><span></span></span>
-      <span class="vis__launcher-label">Ask Vis</span>
-      <span class="vis__badge" id="visBadge">1</span>
-    </button>
-
-    <section class="vis__panel" id="visPanel" role="dialog" aria-label="Chat with Vis, the Enorvis AI agent" aria-hidden="true">
-      <header class="vis__head">
-        <span class="vis__orb vis__orb--sm"><span></span></span>
-        <div class="vis__title">
-          <strong>Vis</strong>
-          <small><i class="status__dot"></i> Enorvis AI agent · replies instantly</small>
-        </div>
-        <a class="vis__icon-btn" id="visHandoff" href="https://wa.me/923000130536" target="_blank" rel="noopener" title="Continue on WhatsApp" aria-label="Continue on WhatsApp">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-        </a>
-        <button class="vis__icon-btn" id="visClose" type="button" aria-label="Close chat">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        </button>
-      </header>
-
-      <div class="vis__messages" id="visMessages" aria-live="polite"></div>
-      <div class="vis__chips" id="visChips"></div>
-
-      <form class="vis__form" id="visForm" autocomplete="off">
-        <input class="vis__input" id="visInput" type="text" placeholder="Ask about services, pricing, process…" aria-label="Message Vis" maxlength="400">
-        <button class="vis__send" type="submit" aria-label="Send">
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
-      </form>
-      <p class="vis__note">Vis is an automated assistant. A human can take over on WhatsApp anytime.</p>
-    </section>
-  </div>
-
-  <!-- =========================================================
-       SCRIPTS
-       ========================================================= -->
-  <script src="https://code.jquery.com/jquery-4.1.0.min.js" crossorigin="anonymous"></script>
+  <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
+  <script>window.jQuery || document.write('<script src="https://code.jquery.com/jquery-3.7.1.min.js"><\/script>')</script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
